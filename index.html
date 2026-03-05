@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore detailed Acousto-Optic Modulator experiments covering fundamental principles, spatial control, temporal modulation, and advanced applications.">
+    <title>AOM Optics Lab - Experiments & Simulations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="loader" class="loader-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="gradient-text fade-in-up">Acousto-Optic Modulator Lab</h1>
+            <p class="subtitle fade-in-up delay-1">Explore cutting-edge optical experiments bridging acoustic waves
+                and laser physics.</p>
+            <a href="#" onclick="enterLab(event)" class="btn primary-btn fade-in-up delay-2"
+                style="transition: opacity 0.5s ease;">Enter the Lab</a>
+        </div>
+        <div class="hero-visual fade-in-zoom">
+            <img src="assets/aom_setup_3d_1772608152479.png" alt="3D AOM Setup Render" class="hero-image glass-img">
+        </div>
+    </header>
+
+    <main id="experiments-section" class="container"
+        style="display: none; opacity: 0; transition: opacity 0.5s ease; padding-bottom: 60px;">
+        <div class="lab-controls fade-in-up">
+            <button class="btn back-btn" onclick="exitLab()">&#8592; Back to Home</button>
+        </div>
+
+        <!-- Introduction Section -->
+        <section id="intro-section" class="module" style="padding-top: 20px; margin-bottom: 60px;">
+            <div class="glass" style="padding: 40px; border-radius: 20px;">
+                <h2 style="font-size: 2.2rem; margin-bottom: 15px; color: var(--accent-primary);">What is an AOM?</h2>
+                <p style="font-size: 1.15rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.8;">
+                    An <strong>Acousto-Optic Modulator</strong> uses sound waves to control laser beams. Inside a
+                    high-quality crystal (like Tellurium Dioxide), high-frequency <strong
+                        style="color:var(--text-main);">RF sound waves</strong> create compression and rarefaction
+                    zones. These zones act exactly like a physical diffraction grating, but one that is moving at the
+                    speed of sound.
+                </p>
+                <div style="display: flex; gap: 40px; margin-top: 30px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <h4 style="color: #fff; margin-bottom: 8px; font-size: 1.1rem;">The Bragg Condition</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">To get maximum efficiency, the incoming
+                            laser must hit the acoustic grating at a very specific angle, known as the <strong>Bragg
+                                Angle</strong>. When phase-matched correctly, nearly 90% of the light is deflected into
+                            the first order.</p>
+                    </div>
+                    <div style="flex: 1; min-width: 250px;">
+                        <h4 style="color: #fff; margin-bottom: 8px; font-size: 1.1rem;">The Doppler Shift</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Because the grating is moving at the
+                            speed of sound, the diffracted light experiences a Doppler shift. Its optical frequency is
+                            shifted by exactly the frequency of the acoustic wave.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Selection Menu -->
+        <section id="category-selection" class="module" style="display: block; padding-top: 0;">
+            <div class="module-header" style="margin-bottom: 30px;">
+                <h2>Explore Application Domains</h2>
+            </div>
+            <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px;">
+                <div class="card glass scroll-animate" style="text-align: center; padding: 40px 20px;">
+                    <h3 style="font-size: 1.4rem; margin-bottom: 10px;">Quantum & Atomic Physics</h3>
+                    <p class="objective">Precision frequency shifting, Doppler cooling, and intensity stabilization.</p>
+                    <button class="btn" onclick="openCategory('quantum')"
+                        style="margin-top: 15px; padding: 8px 20px; font-size: 0.95rem; border: 1px solid var(--accent-primary); background: transparent; color: var(--accent-primary);">Explore</button>
+                </div>
+                <div class="card glass scroll-animate" style="text-align: center; padding: 40px 20px;">
+                    <h3 style="font-size: 1.4rem; margin-bottom: 10px;">Telecom & Signal Processing</h3>
+                    <p class="objective">Data embedding, AM/FM modulation, and RF analytics.</p>
+                    <button class="btn" onclick="openCategory('telecom')"
+                        style="margin-top: 15px; padding: 8px 20px; font-size: 0.95rem; border: 1px solid var(--accent-primary); background: transparent; color: var(--accent-primary);">Explore</button>
+                </div>
+                <div class="card glass scroll-animate" style="text-align: center; padding: 40px 20px;">
+                    <h3 style="font-size: 1.4rem; margin-bottom: 10px;">LiDAR & Spatial Scanning</h3>
+                    <p class="objective">Solid-state beam steering, frequency sweeps, and 2D mapping.</p>
+                    <button class="btn" onclick="openCategory('lidar')"
+                        style="margin-top: 15px; padding: 8px 20px; font-size: 0.95rem; border: 1px solid var(--accent-primary); background: transparent; color: var(--accent-primary);">Explore</button>
+                </div>
+                <div class="card glass scroll-animate" style="text-align: center; padding: 40px 20px;">
+                    <h3 style="font-size: 1.4rem; margin-bottom: 10px;">Laser Processing & Metrology</h3>
+                    <p class="objective">Nanosecond Q-switching, attenuation, and optical chopping.</p>
+                    <button class="btn" onclick="openCategory('metrology')"
+                        style="margin-top: 15px; padding: 8px 20px; font-size: 0.95rem; border: 1px solid var(--accent-primary); background: transparent; color: var(--accent-primary);">Explore</button>
+                </div>
+            </div>
+
+            <!-- Divider with Image -->
+            <div class="image-divider fade-in-zoom" style="margin: 60px 0;">
+                <img src="assets/aom_crystal_close_1772608168008.png" alt="Close-up of Tellurium Dioxide Crystal"
+                    class="divider-img glass-img">
+                <div class="divider-text clickable-text"
+                    onclick="openImageModal('assets/aom_crystal_close_1772608168008.png')">Inside the Crystal: Acoustic
+                    Waves Meets Light</div>
+            </div>
+
+            <!-- Divider with Image -->
+            <div class="image-divider right-aligned fade-in-zoom" style="margin: 60px 0;">
+                <div class="divider-text clickable-text"
+                    onclick="openImageModal('assets/aom_lab_overview_1772608182646.png')">The Complete Laboratory
+                    Environment</div>
+                <img src="assets/aom_lab_overview_1772608182646.png" alt="AOM Optical Laboratory Setup"
+                    class="divider-img glass-img">
+            </div>
+
+            <!-- Divider with Image 3 -->
+            <div class="image-divider fade-in-zoom" style="margin: 60px 0;">
+                <img src="assets/aom_signal_graph_1772687830536.png" alt="Signal Processing Graph"
+                    class="divider-img glass-img">
+                <div class="divider-text clickable-text"
+                    onclick="openImageModal('assets/aom_signal_graph_1772687830536.png')">Signal Processing: RF to
+                    Optical Conversion</div>
+            </div>
+        </section>
+
+        <!-- Experiments Wrapper -->
+        <div id="experiments-wrapper" style="display: none;">
+            <!-- Quantum -->
+            <section class="module" id="module-quantum">
+                <div class="module-header">
+                    <h2>Quantum & Atomic Physics</h2>
+                    <span class="badge">Precision Control</span>
+                </div>
+                <div class="grid" id="grid-domain-quantum">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Telecom -->
+            <section class="module" id="module-telecom">
+                <div class="module-header">
+                    <h2>Telecommunications & Signal Processing</h2>
+                    <span class="badge">Modulation</span>
+                </div>
+                <div class="grid" id="grid-domain-telecom">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- LiDAR -->
+            <section class="module" id="module-lidar">
+                <div class="module-header">
+                    <h2>LiDAR & Spatial Scanning</h2>
+                    <span class="badge">Steering & Scanning</span>
+                </div>
+                <div class="grid" id="grid-domain-lidar">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Metrology -->
+            <section class="module" id="module-metrology">
+                <div class="module-header">
+                    <h2>Laser Processing & Metrology</h2>
+                    <span class="badge">Systems & Dynamics</span>
+                </div>
+                <div class="grid" id="grid-domain-metrology">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for Experiment Details -->
+    <div id="experiment-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn">&times;</span>
+            <img id="modal-img" src="" alt="Experiment Detail" class="modal-image">
+            <div class="modal-text scrollable-text">
+                <h2 id="modal-title"></h2>
+                <div class="modal-info">
+                    <p id="modal-objective"></p>
+                    <p id="modal-setup"></p>
+                    <p id="modal-outcome" class="outcome" style="margin-bottom: 20px;"></p>
+
+                    <h3 class="modal-section-title">About the Experiment</h3>
+                    <p id="modal-details" class="modal-long-text"></p>
+
+                    <h3 class="modal-section-title">Real-World Applications</h3>
+                    <p id="modal-apps" class="modal-long-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Only Modal -->
+    <div id="image-only-modal" class="modal">
+        <div class="image-modal-content">
+            <span class="image-close-btn">&times;</span>
+            <img id="full-screen-img" src="" alt="Full Screen View" class="full-screen-image">
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Advanced Optical Systems Simulation Lab. Bridging Theoretical Physics and Real-World
+            Applications.</p>
+        <p style="margin-top: 10px; font-size: 0.9em; color: var(--accent-primary);">Developed by Rajasri Theertham</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
